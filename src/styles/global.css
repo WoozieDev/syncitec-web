@@ -1,9 +1,83 @@
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/manrope';
 @import 'tailwindcss';
-
-:root {
-  font-family: Arial, Helvetica, sans-serif;
+@theme {
+  --color-sync-green: #acc44e;
+  --color-sync-green-hover: #bdd66a;
+  --color-sync-green-active: #95ad3f;
+  --color-sync-violet: #6546d9;
+  --color-sync-violet-hover: #5033bd;
+  --color-sync-ink: #000000;
+  --color-sync-soft: #f5f7f2;
+  --color-sync-white: #ffffff;
+  --font-display: 'Space Grotesk Variable', 'Arial Narrow', sans-serif;
+  --font-body: 'Manrope Variable', 'Segoe UI', sans-serif;
+  --breakpoint-3xl: 1440px;
 }
-
+:root {
+  font-family: var(--font-body);
+  color: var(--color-sync-ink);
+  background: var(--color-sync-soft);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
 html {
-  background: #f5f7f2;
+  scroll-behavior: smooth;
+}
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+::selection {
+  color: var(--color-sync-ink);
+  background: var(--color-sync-green);
+}
+:focus-visible {
+  outline: 3px solid var(--color-sync-violet);
+  outline-offset: 4px;
+}
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 11vw, 10rem);
+  line-height: 0.88;
+  letter-spacing: -0.07em;
+  overflow-wrap: anywhere;
+}
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgb(0 0 0 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.08) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+}
+.circuit-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: var(--color-sync-green);
+  box-shadow: 0 0 0 0.4rem rgb(172 196 78 / 0.18);
+}
+.hover-lift {
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease,
+    background-color 240ms ease;
+}
+.hover-lift:hover {
+  transform: translateY(-0.35rem);
+  box-shadow: 0 1.25rem 2.5rem rgb(0 0 0 / 0.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

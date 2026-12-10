@@ -1,0 +1,42 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'medium' | 'large';
+  surface?: 'light' | 'dark';
+  disabled?: boolean;
+  class?: string;
+}
+const {
+  href,
+  variant = 'primary',
+  size = 'medium',
+  surface = 'light',
+  disabled = false,
+  class: className = '',
+} = Astro.props;
+const styles = {
+  primary:
+    'bg-sync-green text-sync-ink hover:bg-sync-green-hover active:bg-sync-green-active',
+  secondary:
+    'bg-sync-violet text-white hover:bg-sync-violet-hover active:bg-sync-violet-hover',
+  ghost: surface === 'dark'
+    ? 'border border-current text-white hover:bg-white hover:text-sync-ink active:bg-sync-soft'
+    : 'border border-current text-sync-ink hover:bg-sync-ink hover:text-white active:bg-black/80',
+};
+const sizes = {
+  medium: 'min-h-12 px-6 text-sm',
+  large: 'min-h-14 px-8 text-base sm:min-h-16 sm:px-10',
+};
+const classes = `inline-flex min-w-12 items-center justify-center gap-3 rounded-full font-extrabold transition-colors duration-200 disabled:pointer-events-none disabled:opacity-40 ${sizes[size]} ${styles[variant]} ${className}`;
+---
+
+{href ? (
+  <a class={classes} href={href} aria-disabled={disabled ? 'true' : undefined}>
+    <slot />
+  </a>
+) : (
+  <button class={classes} disabled={disabled}>
+    <slot />
+  </button>
+)}

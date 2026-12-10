@@ -1,0 +1,18 @@
+---
+interface Props {
+  class?: string;
+  tone?: 'soft' | 'white' | 'ink';
+}
+const { class: className = '', tone = 'white' } = Astro.props;
+const tones = {
+  soft: 'bg-sync-soft',
+  white: 'bg-sync-white',
+  ink: 'bg-sync-ink text-sync-soft',
+};
+---
+
+<article
+  class={`hover-lift rounded-[1.5rem] p-6 sm:p-8 ${tones[tone]} ${className}`}
+>
+  <slot />
+</article>

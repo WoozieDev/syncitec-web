@@ -1,0 +1,17 @@
+---
+interface Props {
+  tone?: 'green' | 'violet' | 'ink';
+}
+const { tone = 'green' } = Astro.props;
+const tones = {
+  green: 'bg-sync-green text-sync-ink',
+  violet: 'bg-sync-violet text-white',
+  ink: 'bg-sync-ink text-white',
+};
+---
+
+<span
+  class={`inline-flex rounded-full px-3 py-1 text-[.68rem] font-extrabold uppercase tracking-[.16em] ${tones[tone]}`}
+>
+  <slot />
+</span>

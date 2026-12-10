@@ -1,0 +1,16 @@
+---
+interface Props {
+  class?: string;
+  tone?: 'soft' | 'ink' | 'white';
+}
+const { class: className = '', tone = 'soft' } = Astro.props;
+const tones = {
+  soft: 'bg-sync-soft text-sync-ink',
+  ink: 'bg-sync-ink text-sync-soft',
+  white: 'bg-sync-white text-sync-ink',
+};
+---
+
+<section class={`${tones[tone]} ${className}`}>
+  <slot />
+</section>

@@ -7,4 +7,19 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  integrations: [
+    {
+      name: 'exclude-development-playground',
+      hooks: {
+        'astro:build:done': async ({ logger }) => {
+          const { rm } = await import('node:fs/promises');
+          await rm(new URL('./dist/design-system/', import.meta.url), {
+            recursive: true,
+            force: true,
+          });
+          logger.info('Excluded /design-system/ from production output.');
+        },
+      },
+    },
+  ],
 });
