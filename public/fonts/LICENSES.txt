@@ -1,0 +1,15 @@
+Font licenses for Syncitec Web
+
+Space Grotesk
+Copyright 2020 The Space Grotesk Project Authors
+https://github.com/floriankarsten/space-grotesk
+Licensed under the SIL Open Font License, Version 1.1.
+https://scripts.sil.org/OFL
+
+Manrope
+Copyright 2019 The Manrope Project Authors
+https://github.com/googlefonts/manrope
+Licensed under the SIL Open Font License, Version 1.1.
+https://scripts.sil.org/OFL
+
+The font files are distributed locally through the corresponding Fontsource packages.

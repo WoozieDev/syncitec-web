@@ -1,0 +1,203 @@
+---
+import '../styles/global.css';
+import Container from '../components/Container.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import IconButton from '../components/IconButton.astro';
+import TextLink from '../components/TextLink.astro';
+import Badge from '../components/Badge.astro';
+import Card from '../components/Card.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Connected Innovation — Design System</title>
+  </head>
+  <body>
+    <main>
+      <Section
+        tone="ink"
+        class="grid-lines relative overflow-hidden py-20 sm:py-28"
+      >
+        <Container>
+          <div class="grid gap-16 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
+            <div>
+              <p class="eyebrow mb-8 text-sync-green">
+                Syncitec / design system 01
+              </p>
+              <h1 class="display-xl max-w-5xl">
+                Connected
+                <br />
+                <span class="text-sync-green">Innovation.</span>
+              </h1>
+            </div>
+            <div class="max-w-sm border-l border-white/30 pl-6 text-white/70">
+              <p>
+                Un lenguaje visual para conectar ideas, tecnología y negocios
+                con intención.
+              </p>
+              <div class="mt-8 flex items-center gap-3">
+                <span class="circuit-dot"></span>
+                <span class="text-sm">A living system, not a template.</span>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </Section>
+      <Section class="py-20 sm:py-28">
+        <Container>
+          <SectionHeading
+            eyebrow="01 / foundations"
+            title="A palette with a pulse."
+            intro="Contraste editorial, energía contenida y superficies que dejan respirar a las ideas."
+          />
+          <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div class="h-48 rounded-3xl bg-sync-green p-5 font-bold">
+              Green
+              <br />
+              #ACC44E
+            </div>
+            <div class="h-48 rounded-3xl bg-sync-violet p-5 font-bold text-white">
+              Violet
+              <br />
+              #6546D9
+            </div>
+            <div class="h-48 rounded-3xl bg-sync-ink p-5 font-bold text-white">
+              Ink
+              <br />
+              #000000
+            </div>
+            <div class="h-48 rounded-3xl bg-sync-soft p-5 font-bold">
+              Soft
+              <br />
+              #F5F7F2
+            </div>
+            <div class="h-48 rounded-3xl border p-5 font-bold">
+              White
+              <br />
+              #FFFFFF
+            </div>
+          </div>
+        </Container>
+      </Section>
+      <Section tone="ink" class="py-20 sm:py-28">
+        <Container>
+          <div class="grid gap-16 lg:grid-cols-2">
+            <div>
+              <p class="eyebrow mb-6 text-sync-green">02 / type system</p>
+              <p class="font-display text-6xl tracking-[-.06em] sm:text-8xl">
+                Space
+                <br />
+                Grotesk
+              </p>
+              <p class="mt-8 text-2xl text-white/90">
+                Manrope keeps the signal clear, warm and human.
+              </p>
+            </div>
+            <div class="self-end border-t border-white/20 pt-6 text-white/70">
+              <p class="font-display text-4xl tracking-[-.04em]">
+                Fluid by default
+              </p>
+              <p class="mt-4 text-lg leading-8">
+                Escalas con clamp() para preservar ritmo en cada viewport, desde
+                el primer píxel hasta 1440px.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </Section>
+      <Section class="py-20 sm:py-28">
+        <Container>
+          <SectionHeading
+            eyebrow="03 / components"
+            title="Small moves. Strong system."
+          />
+          <div class="mt-14 grid gap-5 lg:grid-cols-3">
+            <Card class="lg:col-span-2">
+              <Badge>Interactive</Badge>
+              <h3 class="mt-8 font-display text-4xl tracking-[-.05em]">
+                Actions with a point of view.
+              </h3>
+              <div class="mt-10 flex flex-wrap items-center gap-4">
+                <Button size="large">Start a conversation ↗</Button>
+                <Button variant="secondary">Explore system</Button>
+                <Button variant="ghost">View details</Button>
+                <IconButton label="Next">→</IconButton>
+              </div>
+            </Card>
+            <Card tone="ink">
+              <p class="eyebrow text-sync-green">Links</p>
+              <div class="mt-10 space-y-6">
+                <TextLink>Read the signal</TextLink>
+                <br />
+                <TextLink>Open the loop</TextLink>
+              </div>
+            </Card>
+          </div>
+          <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <Card>
+              <Badge tone="violet">Card / 01</Badge>
+              <h3 class="mt-12 font-display text-3xl tracking-[-.04em]">
+                Ideas become infrastructure.
+              </h3>
+            </Card>
+            <Card tone="soft">
+              <p class="eyebrow text-sync-violet">Status</p>
+              <p class="mt-8 text-2xl font-bold">
+                Connected <span class="text-sync-violet">●</span>
+              </p>
+            </Card>
+            <Card class="grid-lines">
+              <p class="eyebrow">Hover state</p>
+              <p class="mt-8 font-display text-3xl tracking-[-.04em]">
+                Lift, reveal, continue.
+              </p>
+            </Card>
+          </div>
+        </Container>
+      </Section>
+      <Section class="bg-sync-violet py-20 text-white sm:py-28">
+        <Container>
+          <div class="grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
+            <div>
+              <p class="eyebrow text-sync-green">04 / compositions</p>
+              <p class="mt-8 font-display text-5xl tracking-[-.06em] sm:text-7xl">
+                The grid is a conversation.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+              <div class="col-span-2 rounded-3xl bg-sync-green p-6 text-sync-ink sm:row-span-2">
+                <span class="text-6xl">↗</span>
+                <p class="mt-20 font-bold">Signal / 01</p>
+              </div>
+              <div class="rounded-3xl border border-white/30 p-5">
+                02
+                <br />
+                <span class="text-white">connect</span>
+              </div>
+              <div class="rounded-3xl bg-sync-ink p-5">
+                03
+                <br />
+                <span class="text-white">move</span>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </Section>
+      <Section class="py-16">
+        <Container>
+          <div class="flex flex-col justify-between gap-8 border-t border-black/20 pt-6 text-sm sm:flex-row">
+            <p class="font-bold">Syncitec / Connected Innovation</p>
+            <p class="text-black/60">
+              Internal development playground · not included in production
+            </p>
+          </div>
+        </Container>
+      </Section>
+    </main>
+  </body>
+</html>
