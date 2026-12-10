@@ -1,0 +1,39 @@
+{
+  "name": "syncitec-web",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=26.15.0 <27",
+    "npm": ">=11.21.3 <12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WoozieDev/syncitec-web.git"
+  },
+  "keywords": [],
+  "author": "",
+  "bugs": {
+    "url": "https://github.com/WoozieDev/syncitec-web/issues"
+  },
+  "homepage": "https://github.com/WoozieDev/syncitec-web#readme",
+  "description": "Official Syncitec website",
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.3.8",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2"
+  }
+}
