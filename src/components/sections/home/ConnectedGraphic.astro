@@ -1,0 +1,37 @@
+<div class="connected-graphic" aria-hidden="true">
+  <svg viewBox="0 0 620 520" role="presentation">
+    <defs>
+      <linearGradient id="signal" x1="0" x2="1">
+        <stop offset="0" stop-color="#ACC44E" />
+        <stop offset="1" stop-color="#6546D9" />
+      </linearGradient>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="6" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+    <path
+      class="signal-path"
+      d="M38 360 C135 360 106 106 220 155 S298 405 390 290 S480 104 582 138"
+    />
+    <path
+      class="signal-path signal-path-secondary"
+      d="M70 80 C170 80 148 294 260 265 S370 80 468 220 S520 410 590 390"
+    />
+    <g class="nodes" filter="url(#glow)">
+      <circle cx="38" cy="360" r="8" />
+      <circle cx="220" cy="155" r="10" />
+      <circle cx="390" cy="290" r="8" />
+      <circle cx="582" cy="138" r="11" />
+      <circle cx="70" cy="80" r="7" />
+      <circle cx="260" cy="265" r="9" />
+      <circle cx="468" cy="220" r="8" />
+      <circle cx="590" cy="390" r="7" />
+    </g>
+    <circle class="orbit" cx="315" cy="255" r="112" />
+  </svg>
+  <span class="graphic-label">SYNC / 01</span>
+</div>
