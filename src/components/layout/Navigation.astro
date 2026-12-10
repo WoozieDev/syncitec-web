@@ -1,0 +1,14 @@
+---
+import { localizedPath } from '../../i18n';
+import type { Locale } from '../../i18n';
+import { getDictionary } from '../../i18n';
+interface Props { locale: Locale; pathname: string; mobile?: boolean; }
+const { locale, pathname, mobile = false } = Astro.props;
+const t = getDictionary(locale);
+const items = [
+  ['services', t['navigation.services']], ['projects', t['navigation.projects']], ['about', t['navigation.about']], ['blog', t['navigation.blog']],
+] as const;
+---
+<nav aria-label={locale === 'es' ? 'Navegación principal' : 'Main navigation'} class={mobile ? 'mobile-nav' : 'desktop-nav'}>
+  {items.map(([key, label], index) => <a href={localizedPath(key, locale)} class:list={[{ active: pathname.startsWith(localizedPath(key, locale)) }]}><span>{String(index + 1).padStart(2, '0')}</span>{label}</a>)}
+</nav>

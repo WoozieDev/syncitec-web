@@ -1,0 +1,15 @@
+---
+import { brand } from '../../config/brand';
+import { localizedPath } from '../../i18n';
+import type { Locale } from '../../i18n';
+interface Props { locale?: Locale; variant?: keyof typeof brand.logos; width?: number; class?: string; alt?: string; linked?: boolean; }
+const { locale = 'es', variant = 'primary', width = 112, class: className = '', alt, linked = true } = Astro.props;
+const logo = brand.logos[variant];
+---
+{linked ? (
+  <a href={localizedPath('home', locale)} aria-label={alt ?? 'Syncitec, inicio'}>
+    <img src={logo.src} width={logo.width} height={logo.height} alt={alt ?? logo.alt} class={className} style={`width:${width}px;height:auto`} />
+  </a>
+) : (
+  <img src={logo.src} width={logo.width} height={logo.height} alt={alt ?? logo.alt} class={className} style={`width:${width}px;height:auto`} />
+)}

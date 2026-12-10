@@ -1,0 +1,28 @@
+---
+import Navigation from './Navigation.astro';
+import Button from '../Button.astro';
+import IconButton from '../IconButton.astro';
+import LanguageSwitcher from '../LanguageSwitcher.astro';
+import { consultationUrl, site } from '../../config/site';
+import { getDictionary } from '../../i18n';
+import type { Locale } from '../../i18n';
+interface Props { locale: Locale; pathname: string; }
+const { locale, pathname } = Astro.props; const t = getDictionary(locale);
+---
+<div id="mobile-menu" class="mobile-menu" hidden>
+  <div class="mobile-menu-top"><span>Syncitec / {new Date().getFullYear()}</span><IconButton label={locale === 'es' ? 'Cerrar menú' : 'Close menu'} class="menu-close">×</IconButton></div>
+  <Navigation locale={locale} pathname={pathname} mobile />
+  <div class="mobile-menu-bottom"><LanguageSwitcher locale={locale} pathname={pathname} /><Button href={consultationUrl} surface="dark">{t['actions.contactUs']} ↗</Button><a href={`mailto:${site.email}`}>{site.email}</a></div>
+</div>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.querySelector<HTMLElement>('#mobile-menu');
+  const close = document.querySelector<HTMLButtonElement>('.menu-close');
+  let last: HTMLElement | null = null;
+  const setOpen = (open: boolean) => { if (!toggle || !menu) return; toggle.setAttribute('aria-expanded', String(open)); menu.toggleAttribute('hidden', !open); document.body.classList.toggle('menu-open', open); if (open) { last = document.activeElement instanceof HTMLElement ? document.activeElement : null; close?.focus(); } else last?.focus(); };
+  toggle?.addEventListener('click', () => setOpen(menu?.hasAttribute('hidden') ?? true));
+  close?.addEventListener('click', () => setOpen(false));
+  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
+  window.matchMedia('(min-width: 768px)').addEventListener('change', () => setOpen(false));
+</script>
