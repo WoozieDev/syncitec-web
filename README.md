@@ -37,3 +37,7 @@ El servidor local estar√° disponible en la URL que indique Astro, normalmente `h
 ## Contenido y despliegue
 
 La salida es completamente est√°tica y se genera en `dist/`. Para producci√≥n, ejecutar `npm run build` y subir √∫nicamente el contenido de `dist/` al document root verificado de Apache/cPanel, despu√©s de realizar una copia de seguridad. No se despliega autom√°ticamente desde este repositorio.
+
+## Recursos de marca
+Los recursos p˙blicos est·n organizados en public/assets/brand/logos/ (logotipos), symbols/, patterns/ e im·genes por secciÛn. El logo recibido se conserva localmente en public/assets/brand/logos/logo-syncitec.png y se referencia desde src/config/brand.ts. Las variantes no disponibles no se inventan.
+
