@@ -1,0 +1,342 @@
+---
+import Button from '../../Button.astro';
+import Card from '../../Card.astro';
+import Container from '../../Container.astro';
+import Section from '../../Section.astro';
+import SectionHeading from '../../SectionHeading.astro';
+import ConnectedGraphic from './ConnectedGraphic.astro';
+import { consultationUrl } from '../../../config/site';
+import type { Locale } from '../../../i18n';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const es = locale === 'es';
+const services = es
+  ? [
+      [
+        '01',
+        'Desarrollo web',
+        'Experiencias digitales claras, rápidas y listas para crecer.',
+        'Landing pages · E-commerce · Web personalizada',
+      ],
+      [
+        '02',
+        'Software a medida',
+        'Sistemas que se adaptan a la forma real de trabajar de tu negocio.',
+        'ERP · CRM · POS · SaaS · MVP',
+      ],
+      [
+        '03',
+        'Integración tecnológica',
+        'Conectamos tus herramientas para que la información fluya.',
+        'APIs · Herramientas empresariales',
+      ],
+      [
+        '04',
+        'Infraestructura y consultoría',
+        'La base tecnológica que mantiene tu operación en movimiento.',
+        'Hosting · Dominios · Correo corporativo',
+      ],
+    ]
+  : [
+      [
+        '01',
+        'Web development',
+        'Clear, fast digital experiences built to grow with your business.',
+        'Landing pages · E-commerce · Custom web',
+      ],
+      [
+        '02',
+        'Custom software',
+        'Systems shaped around the way your business actually works.',
+        'ERP · CRM · POS · SaaS · MVP',
+      ],
+      [
+        '03',
+        'Systems integration',
+        'We connect your tools so information can move with purpose.',
+        'APIs · Business tools',
+      ],
+      [
+        '04',
+        'Infrastructure & consulting',
+        'The technology foundation that keeps your operation moving.',
+        'Hosting · Domains · Corporate email',
+      ],
+    ];
+const process = es
+  ? [
+      [
+        '01',
+        'Descubrimiento',
+        'Entendemos el contexto, los retos y la oportunidad.',
+      ],
+      [
+        '02',
+        'Estrategia y propuesta',
+        'Aterrizamos prioridades, alcance y un camino claro.',
+      ],
+      [
+        '03',
+        'Diseño y experiencia',
+        'Convertimos la estrategia en una experiencia intuitiva.',
+      ],
+      [
+        '04',
+        'Desarrollo y validación',
+        'Construimos, probamos y refinamos con criterio.',
+      ],
+      [
+        '05',
+        'Lanzamiento y entrega',
+        'Ponemos la solución en marcha y dejamos todo listo.',
+      ],
+    ]
+  : [
+      [
+        '01',
+        'Discovery',
+        'We understand your context, challenges and opportunity.',
+      ],
+      [
+        '02',
+        'Strategy & proposal',
+        'We define priorities, scope and a clear way forward.',
+      ],
+      [
+        '03',
+        'Design & experience',
+        'We turn strategy into an intuitive experience.',
+      ],
+      [
+        '04',
+        'Development & validation',
+        'We build, test and refine with care.',
+      ],
+      [
+        '05',
+        'Launch & handover',
+        'We put the solution in motion and leave it ready.',
+      ],
+    ];
+const faqs = es
+  ? [
+      [
+        '¿Qué tipos de proyectos desarrollan?',
+        'Desde sitios web y e-commerce hasta software a medida, integraciones e infraestructura digital.',
+      ],
+      [
+        '¿Cómo puedo solicitar una cotización?',
+        'Escríbenos por WhatsApp o email. En una primera conversación entendemos tu necesidad y los siguientes pasos.',
+      ],
+      [
+        '¿Ofrecen una asesoría inicial gratuita?',
+        'Sí. Puedes solicitar una conversación tecnológica inicial de 30 minutos a través de nuestro canal de contacto.',
+      ],
+      [
+        '¿Trabajan con negocios de diferentes tamaños?',
+        'Sí. Adaptamos el alcance y la solución al contexto, etapa y objetivos de cada negocio.',
+      ],
+      [
+        '¿Pueden mejorar un sitio web o sistema existente?',
+        'Sí. Podemos evaluar lo que ya tienes y proponer mejoras, integraciones o una evolución gradual.',
+      ],
+      [
+        '¿Cómo se determinan los plazos y la inversión?',
+        'Se definen después de comprender el alcance, la complejidad y las prioridades del proyecto.',
+      ],
+    ]
+  : [
+      [
+        'What kind of projects do you develop?',
+        'From websites and e-commerce to custom software, integrations and digital infrastructure.',
+      ],
+      [
+        'How can I request a quote?',
+        'Reach out by WhatsApp or email. We start by understanding your needs and the right next steps.',
+      ],
+      [
+        'Do you offer a free initial consultation?',
+        'Yes. You can request an initial 30-minute technology conversation through our contact channel.',
+      ],
+      [
+        'Do you work with businesses of different sizes?',
+        'Yes. We shape the scope and solution around each business context, stage and goals.',
+      ],
+      [
+        'Can you improve an existing website or system?',
+        'Yes. We can assess what you have and propose improvements, integrations or a gradual evolution.',
+      ],
+      [
+        'How are timelines and investment determined?',
+        'After understanding the project scope, complexity and priorities.',
+      ],
+    ];
+---
+
+<section class="home-hero" aria-labelledby="home-title">
+  <Container class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow text-sync-green">
+        {es
+          ? 'Estudio tecnológico independiente.'
+          : 'Independent technology studio.'}
+      </p>
+      <h1 id="home-title">
+        {es ? 'Construimos tecnología.' : 'We build technology.'}
+        <br />
+        <span>
+          {es ? 'Impulsamos negocios.' : 'We drive business forward.'}
+        </span>
+      </h1>
+      <p class="hero-intro">
+        {es
+          ? 'Diseñamos experiencias digitales, desarrollamos software a medida y conectamos soluciones tecnológicas para negocios que quieren evolucionar.'
+          : 'We design digital experiences, build custom software and connect technology solutions for businesses ready to evolve.'}
+      </p>
+      <div class="hero-actions">
+        <Button href={consultationUrl} size="large">
+          {es ? 'Conversemos' : "Let's talk"} <span aria-hidden="true">↗</span>
+        </Button>
+        <a class="hero-link" href="#servicios">
+          {es ? 'Explorar soluciones' : 'Explore solutions'}{' '}
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+    <ConnectedGraphic />
+  </Container>
+  <div class="hero-footer">
+    <Container>
+      <span>
+        {es
+          ? 'Ideas conectadas. Tecnología con propósito.'
+          : 'Connected ideas. Technology with purpose.'}
+      </span>
+      <span>SCROLL TO EXPLORE ↓</span>
+    </Container>
+  </div>
+</section>
+<Section id="servicios" class="home-section services-section">
+  <Container>
+    <SectionHeading
+      eyebrow={es ? 'Lo que hacemos' : 'What we do'}
+      title={
+        es
+          ? 'Tecnología que encuentra su lugar.'
+          : 'Technology that finds its place.'
+      }
+      intro={
+        es
+          ? 'Unimos pensamiento estratégico, diseño y desarrollo para convertir retos complejos en soluciones útiles.'
+          : 'We bring strategy, design and development together to turn complex challenges into useful solutions.'
+      }
+    />
+    <div class="services-grid">
+      {services.map((service, i) => (
+        <Card
+          tone={i < 2 ? 'ink' : 'white'}
+          class={`service-card service-${i + 1}`}
+        >
+          <div class="service-top">
+            <span>{service[0]}</span>
+            <span class="service-mark" aria-hidden="true">
+              {i === 0 ? '↗' : i === 1 ? '◌' : i === 2 ? '⌁' : '＋'}
+            </span>
+          </div>
+          <h3>{service[1]}</h3>
+          <p>{service[2]}</p>
+          <small>{service[3]}</small>
+          <a
+            href={consultationUrl}
+            aria-label={`${service[1]} — ${es ? 'conversemos' : "let's talk"}`}
+          >
+            {es ? 'Hablemos' : 'Let’s talk'} <span aria-hidden="true">↗</span>
+          </a>
+        </Card>
+      ))}
+    </div>
+  </Container>
+</Section>
+<Section class="experience-section" tone="ink">
+  <Container class="experience-grid">
+    <div>
+      <p class="eyebrow text-sync-green">
+        {es ? 'Experiencia que respalda' : 'Experience that backs us'}
+      </p>
+      <p class="experience-number">13</p>
+    </div>
+    <div class="experience-copy">
+      <p class="eyebrow text-sync-green">
+        {es ? 'Más que código' : 'More than code'}
+      </p>
+      <h2>
+        {es
+          ? 'Pensamos en el sistema completo.'
+          : 'We think about the whole system.'}
+      </h2>
+      <p>
+        {es
+          ? '13 años de experiencia profesional apoyando a negocios a través de desarrollo personalizado, comunicación directa y una visión tecnológica integral.'
+          : '13 years of professional experience supporting businesses through custom development, direct communication and an end-to-end technology vision.'}
+      </p>
+      <div class="principles">
+        <span>{es ? 'Desarrollo personalizado' : 'Custom development'}</span>
+        <span>{es ? 'Comunicación directa' : 'Direct communication'}</span>
+        <span>{es ? 'Escalabilidad' : 'Scalability'}</span>
+        <span>
+          {es ? 'Compromiso con la calidad' : 'Commitment to quality'}
+        </span>
+      </div>
+    </div>
+  </Container>
+</Section>
+<Section class="home-section process-section">
+  <Container>
+    <SectionHeading
+      eyebrow={es ? 'Cómo trabajamos' : 'How we work'}
+      title={
+        es
+          ? 'Del primer reto al siguiente avance.'
+          : 'From first challenge to next step.'
+      }
+    />
+    <div class="process-list">
+      {process.map((step) => (
+        <div class="process-step">
+          <span>{step[0]}</span>
+          <h3>{step[1]}</h3>
+          <p>{step[2]}</p>
+        </div>
+      ))}
+    </div>
+  </Container>
+</Section>
+<Section class="home-section faq-section" tone="white">
+  <Container class="faq-grid">
+    <SectionHeading
+      eyebrow="FAQ"
+      title={
+        es
+          ? 'Preguntas importantes, respuestas claras.'
+          : 'Important questions, clear answers.'
+      }
+      intro={
+        es
+          ? 'Si no encuentras lo que buscas, conversemos directamente.'
+          : "If you don't find what you're looking for, let's talk directly."
+      }
+    />
+    <div class="faq-list">
+      {faqs.map((faq) => (
+        <details>
+          <summary>
+            {faq[0]} <span aria-hidden="true">＋</span>
+          </summary>
+          <p>{faq[1]}</p>
+        </details>
+      ))}
+    </div>
+  </Container>
+</Section>
