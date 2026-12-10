@@ -1,0 +1,5 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'; import ServiceDetail from '../../components/sections/services/ServiceDetail.astro';
+const locale = 'es' as const;
+---
+<BaseLayout locale={locale} title="Servicios | Syncitec" description="Soluciones de desarrollo web, software a medida, integración tecnológica e infraestructura digital." pathname="/servicios/"><ServiceDetail locale={locale} service={{} as never} overview /></BaseLayout>

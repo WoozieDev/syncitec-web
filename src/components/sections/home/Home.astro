@@ -7,11 +7,13 @@ import SectionHeading from '../../SectionHeading.astro';
 import ConnectedGraphic from './ConnectedGraphic.astro';
 import { consultationUrl } from '../../../config/site';
 import type { Locale } from '../../../i18n';
+import { localizedPath, type RouteKey } from '../../../i18n/routes';
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const es = locale === 'es';
+const serviceRoutes: RouteKey[] = ['webDevelopment', 'customSoftware', 'systemsIntegration', 'digitalInfrastructure'];
 const services = es
   ? [
       [
@@ -248,11 +250,8 @@ const faqs = es
           <h3>{service[1]}</h3>
           <p>{service[2]}</p>
           <small>{service[3]}</small>
-          <a
-            href={consultationUrl}
-            aria-label={`${service[1]} — ${es ? 'conversemos' : "let's talk"}`}
-          >
-            {es ? 'Hablemos' : 'Let’s talk'} <span aria-hidden="true">↗</span>
+          <a href={localizedPath(serviceRoutes[i], locale)} aria-label={`${service[1]} — ${es ? 'más información' : 'learn more'}`}>
+            {es ? 'Conocer más' : 'Learn more'} <span aria-hidden="true">↗</span>
           </a>
         </Card>
       ))}
