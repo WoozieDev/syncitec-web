@@ -1,9 +1,10 @@
 ---
 interface Props {
   class?: string;
+  id?: string;
   tone?: 'soft' | 'ink' | 'white';
 }
-const { class: className = '', tone = 'soft' } = Astro.props;
+const { class: className = '', id, tone = 'soft' } = Astro.props;
 const tones = {
   soft: 'bg-sync-soft text-sync-ink',
   ink: 'bg-sync-ink text-sync-soft',
@@ -11,6 +12,6 @@ const tones = {
 };
 ---
 
-<section class={`${tones[tone]} ${className}`}>
+<section id={id} class={`${tones[tone]} ${className}`}>
   <slot />
 </section>

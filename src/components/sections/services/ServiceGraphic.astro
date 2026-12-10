@@ -1,0 +1,5 @@
+---
+interface Props { kind: 'web' | 'software' | 'integration' | 'infrastructure' }
+const { kind } = Astro.props;
+---
+<div class={`service-graphic graphic-${kind}`} aria-hidden="true"><span></span><span></span><span></span><span></span><i></i></div>

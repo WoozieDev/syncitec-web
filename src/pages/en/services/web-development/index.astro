@@ -1,0 +1,5 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro'; import ServiceDetail from '../../../../components/sections/services/ServiceDetail.astro'; import { getService } from '../../../../data/services';
+const locale = 'en' as const; const service = getService('web')!;
+---
+<BaseLayout locale={locale} title={`${service.name[locale]} | Syncitec`} description={service.description[locale]} pathname="/en/services/web-development/"><ServiceDetail locale={locale} service={service} /></BaseLayout>
