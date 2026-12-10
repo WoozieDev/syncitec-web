@@ -1,32 +1,26 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getDictionary } from '../i18n';
+const locale = 'es' as const;
+const t = getDictionary(locale);
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta
-      name="description"
-      content="Syncitec — tecnología que impulsa negocios."
-    />
-    <title>Syncitec | Tecnología que impulsa negocios</title>
-  </head>
-  <body class="min-h-screen bg-[#f5f7f2] text-black antialiased">
-    <main class="mx-auto flex min-h-screen max-w-5xl items-center px-6 py-16 sm:px-10">
-      <section class="w-full border-l-4 border-[#acc44e] pl-6 sm:pl-10">
-        <p class="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-[#6546d9]">
-          Syncitec
-        </p>
-        <h1 class="max-w-3xl text-5xl font-bold tracking-tight sm:text-7xl">
-          Construimos tecnología. Impulsamos negocios.
-        </h1>
-        <p class="mt-8 max-w-xl text-lg leading-8 text-black/70">
-          Base técnica inicial lista para construir la nueva experiencia digital
-          de Syncitec.
-        </p>
-      </section>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  locale={locale}
+  title={t['metadata.homeTitle']}
+  description={t['metadata.homeDescription']}
+>
+  <main class="mx-auto flex min-h-screen max-w-5xl items-center px-6 py-16 sm:px-10">
+    <section class="w-full border-l-4 border-[#acc44e] pl-6 sm:pl-10">
+      <p class="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-[#6546d9]">
+        {t['home.eyebrow']}
+      </p>
+      <h1 class="max-w-3xl text-5xl font-bold tracking-tight sm:text-7xl">
+        {t['home.headline']}
+      </h1>
+      <p class="mt-8 max-w-xl text-lg leading-8 text-black/70">
+        {t['home.intro']}
+      </p>
+    </section>
+  </main>
+</BaseLayout>

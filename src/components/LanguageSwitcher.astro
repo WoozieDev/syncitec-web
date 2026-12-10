@@ -1,0 +1,41 @@
+---
+import { getLocalizedPath, translate } from '../i18n';
+import type { Locale } from '../i18n';
+interface Props {
+  locale: Locale;
+  pathname: string;
+}
+const { locale, pathname } = Astro.props;
+const options = [
+  { code: 'es' as const, label: 'ES' },
+  { code: 'en' as const, label: 'EN' },
+];
+---
+
+<nav
+  aria-label={translate(locale, 'accessibility.languageNavigation')}
+  class="fixed right-6 top-6 z-10 rounded-full border border-black/15 bg-white/90 p-1 shadow-sm backdrop-blur"
+>
+  <span class="sr-only">{translate(locale, 'actions.switchLanguage')}</span>
+  <div class="flex gap-1">
+    {options.map(({ code, label }) =>
+      code === locale ? (
+        <span
+          class="rounded-full bg-sync-ink px-3 py-1.5 text-xs font-bold text-white"
+          aria-current="true"
+        >
+          {label}
+        </span>
+      ) : (
+        <a
+          class="rounded-full px-3 py-1.5 text-xs font-bold transition-colors hover:bg-sync-green focus-visible:bg-sync-green"
+          href={getLocalizedPath(pathname, code)}
+          lang={code}
+          hreflang={code}
+        >
+          {label}
+        </a>
+      ),
+    )}
+  </div>
+</nav>
